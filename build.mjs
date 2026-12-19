@@ -23,7 +23,6 @@ const schema = {
     name: "Татьяна Александровна Низова",
     jobTitle: "Врач-психиатр, психотерапевт",
     sameAs: [
-      "https://ryzmed.ru/doctors/nizova-tatyana-aleksandrovna",
       "https://prodoctorov.ru/ruza/vrach/934226-nizova/",
     ],
     ...(live ? { image: images.map((i) => url + i) } : {}),
@@ -82,4 +81,4 @@ for (const file of readdirSync("public").filter((f) =>
     "data:" + type + ";base64," + read("public/" + file).toString("base64"),
   );
 }
-write("Nizova-v3.html", preview);
+write("Nizova-v6.html", preview);

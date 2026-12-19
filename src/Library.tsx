@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 const strips = [
-  [14, 19, 3, 21],
-  [8, 7, 16, 18],
-  [3, 21, 14, 19],
-  [16, 8, 18, 7],
+  [6, 10, 2, 13],
+  [16, 1, 11, 15],
+  [13, 2, 10, 6],
+  [15, 1, 16, 11],
 ];
-export function Coast() {
+export function Library() {
   const root = useRef<HTMLDivElement>(null);
   const [paused, set] = useState(false);
   const [visible, show] = useState(false);
@@ -27,7 +27,7 @@ export function Coast() {
   return (
     <div
       ref={root}
-      className={"coast" + (visible && !paused && !reduced ? " running" : "")}
+      className={"study" + (visible && !paused && !reduced ? " running" : "")}
     >
       <div className="plane" aria-hidden="true">
         {strips.map((strip, i) => (
@@ -35,7 +35,7 @@ export function Coast() {
             {[0, 1].map((n) => (
               <div key={n}>
                 {strip.map((id) => (
-                  <span className={"coast-" + id} key={id} />
+                  <span className={"study-" + id} key={id} />
                 ))}
               </div>
             ))}

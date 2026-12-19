@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
-import { phone, tel } from "./content";
 
 const url = import.meta.env.VITE_BOOKING_URL || "";
 const privacy = import.meta.env.VITE_PRIVACY_URL || "";
@@ -32,7 +31,7 @@ function normalize(value: string, telegram: boolean) {
     ? "+" + number
     : "";
 }
-export function Booking({ close }: { close: () => void }) {
+export function Booking() {
   const [data, set] = useState(initial);
   const [state, status] = useState<
     "edit" | "pending" | "error" | "preview" | "done"
@@ -100,13 +99,6 @@ export function Booking({ close }: { close: () => void }) {
   }
   return (
     <div className="sheet">
-      <button className="close" aria-label="Закрыть" onClick={close}>
-        ×
-      </button>
-      <div className="doctor">
-        <span aria-hidden="true" />
-        Татьяна Низова
-      </div>
       {state === "done" || state === "preview" ? (
         <div role="status" className="result">
           <h3>{state === "done" ? "Заявка отправлена" : "Заявка готова"}</h3>
@@ -128,24 +120,22 @@ export function Booking({ close }: { close: () => void }) {
           <button
             className="pill"
             onClick={() => {
-              if (state === "done") close();
               status("edit");
             }}
           >
-            {state === "done" ? "Готово" : "Вернуться к форме"}
+            {state === "done" ? "Новая заявка" : "Вернуться к форме"}
           </button>
         </div>
       ) : (
         <>
-          <h3>Заявка на приём</h3>
-          <p>Как с вами связаться, чтобы подобрать время консультации?</p>
-          <form onSubmit={submit} method="post">
+          <form aria-label="Заявка на приём" onSubmit={submit} method="post">
             <fieldset disabled={busy}>
               <div className="choose" role="group" aria-label="Способ связи">
                 {(["phone", "telegram"] as const).map((method) => (
                   <button
                     type="button"
                     key={method}
+                    id={"via-" + method}
                     aria-pressed={data.channel === method}
                     onClick={() => update({ channel: method })}
                   >
@@ -219,8 +209,8 @@ export function Booking({ close }: { close: () => void }) {
               </label>
               {state === "error" && (
                 <div role="alert">
-                  Отправку не удалось подтвердить. Повторите попытку или
-                  позвоните <a href={tel}>{phone}</a>.
+                  Отправку не удалось подтвердить. Повторите попытку через
+                  минуту.
                 </div>
               )}
               <button className="pill" type="submit">

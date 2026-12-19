@@ -1,18 +1,8 @@
-import { Coast } from "./Coast";
+import { Education, Reviews, Footer } from "./Sections";
+import { Library } from "./Library";
 import { Booking } from "./Booking";
-import { useEffect, useRef, useState } from "react";
-import {
-  profile,
-  phone,
-  tel,
-  price,
-  reviews,
-  links,
-  topics,
-  steps,
-  timeline,
-  faq,
-} from "./content";
+import { useEffect, useRef } from "react";
+import { links, topics, steps, timeline, faq } from "./content";
 
 function Arrow({ down = false }: { down?: boolean }) {
   return (
@@ -30,19 +20,6 @@ function Arrow({ down = false }: { down?: boolean }) {
     </svg>
   );
 }
-function External({ href, children }: { href: string; children: string }) {
-  return (
-    <a
-      className="external"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-      <Arrow />
-    </a>
-  );
-}
 function List({ items }: { items: string[][] }) {
   return (
     <div>
@@ -56,37 +33,6 @@ function List({ items }: { items: string[][] }) {
         </details>
       ))}
     </div>
-  );
-}
-function Education() {
-  const [active, set] = useState(2);
-  return (
-    <section className="wrap training" id="education">
-      <small>Квалификация</small>
-      <h2>Образование</h2>
-      <div className="years">
-        <i aria-hidden="true" style={{ left: (active * 100) / 6 + "%" }} />
-        {timeline.map(([year], i) => (
-          <button key={year} aria-pressed={i === active} onClick={() => set(i)}>
-            {year}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        {timeline.map(([year, title, place], i) => (
-          <div className="degree" key={year} hidden={i !== active}>
-            <h3>{title}</h3>
-            <p>{place}</p>
-          </div>
-        ))}
-      </div>
-      <noscript>
-        {timeline.map((t) => (
-          <p key={t[0]}>{t.join(" · ")}</p>
-        ))}
-      </noscript>
-      <External href={profile}>Профиль на сайте клиники</External>
-    </section>
   );
 }
 function Wave() {
@@ -104,11 +50,7 @@ function Wave() {
   );
 }
 export default function App() {
-  const booking = useRef<HTMLDialogElement>(null),
-    menu = useRef<HTMLDialogElement>(null);
-  function book() {
-    booking.current?.showModal();
-  }
+  const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -121,7 +63,7 @@ export default function App() {
       { threshold: 0.04 },
     );
     document
-      .querySelectorAll("section:not(.hero), aside, article, .fee")
+      .querySelectorAll("section:not(.hero), aside, article, figure")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
@@ -131,15 +73,8 @@ export default function App() {
     </a>
   ));
   const cta = (
-    <a
-      className="pill"
-      href="#contact"
-      onClick={(e) => {
-        e.preventDefault();
-        book();
-      }}
-    >
-      Оставить заявку <Arrow />
+    <a className="pill" href="#contact">
+      Записаться на приём <Arrow />
     </a>
   );
   return (
@@ -147,8 +82,23 @@ export default function App() {
       <main>
         <section className="hero" id="top">
           <header>
-            <a href="#top" className="brand">
-              Татьяна Низова
+            <a
+              href="#top"
+              className="brand"
+              aria-label="Татьяна Низова — в начало страницы"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 156 92"
+                role="img"
+                aria-label="ТА"
+              >
+                <path
+                  fill="#fff"
+                  fillRule="evenodd"
+                  d="M0 0H107L156 92H135L124 71H80L69 92H39V19H0V0ZM58 19V73L86 19H58ZM89 54H115L102 29L89 54Z"
+                />
+              </svg>
             </a>
             <nav>{nav}</nav>
             <button className="menu" onClick={() => menu.current?.showModal()}>
@@ -179,7 +129,7 @@ export default function App() {
           </a>
         </section>
         <section id="about">
-          <Coast />
+          <Library />
           <div className="bio">
             <small>О враче</small>
             <div>
@@ -230,7 +180,7 @@ export default function App() {
             ))}
           </div>
         </section>
-        <section className="approach wrap">
+        <section id="approach" className="approach wrap">
           <Wave />
           <div>
             <small>Подход</small>
@@ -250,39 +200,7 @@ export default function App() {
           </div>
         </section>
         <Education />
-        <section className="wrap split pricing" id="fees">
-          <div>
-            <small>Очный приём · Руза</small>
-            <h2>
-              Стоимость <br />
-              консультации
-            </h2>
-            {cta}
-          </div>
-          <div>
-            <h3>Приём психотерапевта</h3>
-            <div className="fee">
-              Первичный <strong>5 000 ₽</strong>
-            </div>
-            <div className="fee">
-              Повторный <strong>3 500 ₽</strong>
-            </div>
-            <p>
-              Цены из общего прайса «РузМед». Точную стоимость приёма у Татьяны
-              Александровны и его продолжительность уточните при записи.
-            </p>
-            <External href={price}>Прайс клиники</External>
-          </div>
-        </section>
-        <aside className="wrap quote">
-          <small>Отзывы пациентов</small>
-          <blockquote>
-            «Врач внимательно выслушала, выписала нужные препараты. Лечение буду
-            продолжать у этого специалиста».
-          </blockquote>
-          <p>20 апреля 2022 · ПроДокторов</p>
-          <External href={reviews}>Читать отзывы полностью</External>
-        </aside>
+        <Reviews />
         <section className="wrap split" id="faq">
           <div>
             <small>Перед приёмом</small>
@@ -294,30 +212,27 @@ export default function App() {
           <List items={faq} />
         </section>
         <section className="wrap contact" id="contact">
-          <small>Запись на консультацию</small>
-          <h2>Записаться на приём</h2>
-          <p>
-            Оставьте контакт, чтобы согласовать дату и время консультации с
-            Татьяной Низовой.
-          </p>
-          {cta}
-          <noscript>
-            Для формы включите JavaScript или позвоните в регистратуру.
-          </noscript>
-          <p>
-            Регистратура «РузМед» · <a href={tel}>{phone}</a>
-            <br />
-            Руза, ул. Федеративная, 7А
-          </p>
+          <div>
+            <small>Личная консультация</small>
+            <h2>
+              Записаться
+              <br />
+              на приём
+            </h2>
+            <p>
+              Выберите удобный способ связи. С вами свяжутся, чтобы обсудить
+              формат встречи и согласовать время.
+            </p>
+            <p>
+              В заявке достаточно оставить контакт. О том, что вас беспокоит,
+              можно рассказать на самой встрече.
+            </p>
+          </div>
+          <Booking />
+          <noscript>Для отправки заявки включите JavaScript.</noscript>
         </section>
       </main>
-      <footer>
-        <span>
-          Информация носит справочный характер. Имеются противопоказания.
-          Необходима консультация специалиста.
-        </span>
-        <a href="#top">Наверх ↑</a>
-      </footer>
+      <Footer />
       <dialog ref={menu} aria-label="Меню">
         <button
           className="close"
@@ -327,16 +242,6 @@ export default function App() {
           ×
         </button>
         <nav>{nav}</nav>
-      </dialog>
-      <dialog
-        ref={booking}
-        className="booking"
-        aria-label="Заявка на приём"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) booking.current?.close();
-        }}
-      >
-        <Booking close={() => booking.current?.close()} />
       </dialog>
     </>
   );
