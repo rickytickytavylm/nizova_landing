@@ -1,0 +1,4 @@
+node_modules/
+.ssr/
+.env*
+.env.local
