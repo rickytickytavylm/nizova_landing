@@ -81,4 +81,4 @@ for (const file of readdirSync("public").filter((f) =>
     "data:" + type + ";base64," + read("public/" + file).toString("base64"),
   );
 }
-write("Nizova-v6.html", preview);
+write("Nizova-v7.html", preview);

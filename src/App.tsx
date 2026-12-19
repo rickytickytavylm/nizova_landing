@@ -129,7 +129,6 @@ export default function App() {
           </a>
         </section>
         <section id="about">
-          <Library />
           <div className="bio">
             <small>О враче</small>
             <div>
@@ -152,6 +151,7 @@ export default function App() {
               </a>
             </div>
           </div>
+          <Library />
         </section>
         <section className="wrap split sky" id="topics">
           <div>

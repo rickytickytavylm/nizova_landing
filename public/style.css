@@ -960,7 +960,8 @@ details[open] summary {
   }
   .study:after {
     background:
-      linear-gradient(0deg, #f8fbff, transparent 26%),
+      linear-gradient(0deg, #c0e8ff, transparent 21%),
+      linear-gradient(180deg, #f9fcff, transparent 14%),
       linear-gradient(90deg, transparent 55%, #f8fbffaf);
   }
   .stop {
@@ -968,7 +969,7 @@ details[open] summary {
     left: 6vw;
   }
   .bio {
-    padding: 24px 6vw 62px;
+    padding: clamp(52px, 13vw, 86px) 6vw 36px;
   }
   .bio h2 {
     font-size: clamp(34px, 8.5vw, 62px);
@@ -1052,11 +1053,13 @@ small,
   font-weight: 450;
 }
 header {
-  color: #264c6d;
+  color: white;
 }
 header nav {
   gap: 2vw;
-  font-size: clamp(13px, 1vw, 25px);
+  font-size: clamp(14px, 1.06vw, 25px);
+  text-shadow: 0 1px 5px #1f528f65;
+  font-weight: 520;
 }
 small {
   font-size: 0.86rem;
@@ -1121,10 +1124,17 @@ summary {
   font-weight: 300;
 }
 .approach {
-  background: linear-gradient(115deg, #eaf7ff, #b5deff 65%, #d5edff);
+  background:
+    radial-gradient(
+      ellipse 66% 112% at 92% 9%,
+      #62beff 0%,
+      #a2dcff 42%,
+      transparent 85%
+    ),
+    linear-gradient(120deg, #f3fbff, #ceefff 56%, #86caff);
 }
 .wave {
-  color: #66a7dc;
+  color: #318ce2;
 }
 .training,
 .contact {
@@ -1230,7 +1240,7 @@ summary {
 }
 .notes figure:first-child {
   grid-row: span 2;
-  background: linear-gradient(145deg, #afdafe, #f1f9ff);
+  background: linear-gradient(145deg, #fff, #e3f5ff);
   padding: 3vw;
   justify-content: center;
   gap: 2.5vw;
@@ -1286,10 +1296,11 @@ summary {
 }
 .contact {
   background: radial-gradient(
-    ellipse at 18% 72%,
-    #f9fdff,
-    #d2ecff 55%,
-    #b1daff
+    ellipse 90% 115% at 16% 40%,
+    #f8fcff,
+    #d1efff 48%,
+    #91d4ff 81%,
+    #61baff
   );
   text-align: left;
   align-items: center;
@@ -1555,26 +1566,104 @@ footer p {
   }
 }
 .intro h1 {
-  font: 410 2.98vw/1.15 Inter, sans-serif;
-  letter-spacing: -.037em;
+  font:
+    410 2.98vw/1.15 Inter,
+    sans-serif;
+  letter-spacing: -0.037em;
   color: #fff;
-  text-shadow: 0 1px 5px #204a7559, 0 3px 14px #346ca54d;
+  text-shadow:
+    0 1px 5px #204a7559,
+    0 3px 14px #346ca54d;
 }
 .hero:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 32% 36% at 11% 78%, #2476b971, transparent 82%);
+  background: radial-gradient(
+    ellipse 32% 36% at 11% 78%,
+    #2476b971,
+    transparent 82%
+  );
   pointer-events: none;
 }
-.intro,.scroll {z-index:1}
-#topics {background:linear-gradient(112deg,#c8e7ff,#e7f5ff 66%,#d7eeff)}
-.voices {background:linear-gradient(130deg,#d0eaff,#eaf6ff 67%,#d2ecff)}
-@media(max-aspect-ratio:11/10),(max-width:760px){
- .intro h1 {font-size:min(6.7vw,50px);line-height:1.17;letter-spacing:-.03em}
- .hero:after {background:radial-gradient(ellipse 82% 25% at 50% 25%,#3179b750, transparent 85%);mask-image:linear-gradient(transparent 3%,black 20%,black 27%,transparent 36%)}
+.intro,
+.scroll {
+  z-index: 1;
 }
-@media(prefers-contrast:more){
- .intro h1,.hero .menu {color:#1e4667;text-shadow:none}
- .hero:after{display:none}
+#topics {
+  background:
+    radial-gradient(ellipse at 95% 16%, #f6fcff, transparent 64%),
+    linear-gradient(135deg, #82ceff, #bce7ff 36%, #d7f0ff 75%, #9ddaff);
+}
+.voices {
+  background:
+    radial-gradient(ellipse at 10% 12%, #f6fcff, transparent 65%),
+    linear-gradient(135deg, #d4efff, #a6dfff 58%, #67bcff);
+}
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .intro h1 {
+    font-size: min(6.7vw, 50px);
+    line-height: 1.17;
+    letter-spacing: -0.03em;
+  }
+  .hero:after {
+    background: radial-gradient(
+      ellipse 82% 25% at 50% 25%,
+      #3179b750,
+      transparent 85%
+    );
+    mask-image: linear-gradient(
+      transparent 3%,
+      black 20%,
+      black 27%,
+      transparent 36%
+    );
+  }
+}
+@media (prefers-contrast: more) {
+  .intro h1,
+  .hero .menu {
+    color: #1e4667;
+    text-shadow: none;
+  }
+  .hero:after {
+    display: none;
+  }
+}
+
+.hero header nav a,
+.hero header nav a:hover {
+  color: #fff;
+}
+.hero header nav a:hover {
+  text-decoration-thickness: 1px;
+}
+#topics {
+  --line: #548ec65c;
+}
+@media (min-width: 1021px) and (aspect-ratio>11/10) {
+  .hero header {
+    background:
+      linear-gradient(180deg, rgba(18, 115, 206, 0.31), transparent),
+      linear-gradient(90deg, #8ebfe7, #add3f3, #8cbee9);
+  }
+}
+@media (max-width: 900px) {
+  #topics {
+    background: linear-gradient(180deg, #c0e8ff, #eaf8ff 60%, #c6eaff);
+  }
+  .approach {
+    background:
+      radial-gradient(ellipse 100% 52% at 90% 100%, #53baff, transparent 96%),
+      linear-gradient(155deg, #f2fbff, #bde7ff);
+  }
+  .contact {
+    background: linear-gradient(
+      155deg,
+      #f4fbff,
+      #d6f1ff 32%,
+      #8cd4ff 78%,
+      #60baff
+    );
+  }
 }
