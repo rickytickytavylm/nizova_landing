@@ -2095,6 +2095,75 @@
       margin-right: 4px;
     }
 
+    /* Privacy policy modal */
+    #privacy-modal {
+      width: min(94vw, 680px);
+      max-width: 680px;
+      max-height: 84vh;
+      margin: auto;
+      padding: 0;
+      border: none;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 28px 80px -24px rgba(0, 38, 66, 0.36);
+    }
+    #privacy-modal::backdrop {
+      background: rgba(0, 33, 56, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #privacy-modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .privacy-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 24px 14px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .privacy-title {
+      margin: 0;
+      font-family: "Medeo Sans", sans-serif;
+      font-weight: 500;
+      font-variation-settings: "wght" 500;
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .privacy-body {
+      overflow-y: auto;
+      padding: 18px 24px 28px;
+      font-family: "Medeo Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--navy-soft);
+    }
+    .privacy-body p { margin: 0 0 12px; }
+    .privacy-body strong { color: var(--navy); font-weight: 500; }
+    .privacy-note { color: var(--muted); font-size: 13px; }
+    a#privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+    @media (max-width: 760px) {
+      #privacy-modal {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+      }
+      .privacy-top {
+        padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 12px;
+      }
+      .privacy-body {
+        padding: 16px 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
+        font-size: 15px;
+      }
+    }
+
     @media (max-width: 760px) {
       #diploma-modal {
         width: 100vw;
@@ -3389,7 +3458,7 @@
 
             <label class="contact-check">
               <input type="checkbox" id="booking-agree" required />
-              <span>Соглашаюсь на обработку персональных данных для связи по заявке</span>
+              <span>Соглашаюсь на <a href="#" id="privacy-link">обработку персональных данных</a> для связи по заявке</span>
             </label>
 
             <button class="contact-submit" type="submit" id="booking-submit" disabled>
@@ -3946,6 +4015,24 @@
     </div>
   </dialog>
 
+  <dialog id="privacy-modal" aria-label="Политика обработки персональных данных">
+    <div class="privacy-top">
+      <h3 class="privacy-title">Политика обработки персональных данных</h3>
+      <button class="dip-modal-btn" type="button" id="privacy-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="privacy-body">
+      <p><strong>Оператор:</strong> Низова Татьяна Александровна, врач-психиатр, психотерапевт (далее — Оператор).</p>
+      <p><strong>1. Общие положения.</strong> Настоящая Политика определяет порядок обработки персональных данных посетителей сайта tatiana-nizova.ru в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных». Отправляя заявку через форму на сайте, вы даёте согласие на обработку своих персональных данных на условиях, изложенных ниже.</p>
+      <p><strong>2. Состав данных.</strong> Обрабатываются только те данные, которые вы указываете в форме записи: имя (как к вам обращаться), номер телефона или имя пользователя Telegram, а также удобное время для связи.</p>
+      <p><strong>3. Цели обработки.</strong> Данные используются исключительно для связи с вами по оставленной заявке: уточнения запроса, согласования даты и формата консультации. Данные не используются для рекламных рассылок и не передаются третьим лицам.</p>
+      <p><strong>4. Правовые основания.</strong> Обработка выполняется на основании вашего добровольного согласия (ст. 6 и ст. 9 ФЗ-152), выраженного установкой отметки в форме записи.</p>
+      <p><strong>5. Хранение и защита.</strong> Оператор принимает необходимые организационные и технические меры для защиты данных от неправомерного доступа, изменения, раскрытия или уничтожения. Данные хранятся не дольше, чем требуют цели их обработки.</p>
+      <p><strong>6. Ваши права.</strong> Вы вправе в любой момент отозвать согласие на обработку персональных данных, а также запросить уточнение, блокирование или удаление своих данных, направив обращение через тот же канал связи, указанный на сайте.</p>
+      <p><strong>7. Конфиденциальность.</strong> Содержание обращения и сам факт обращения являются конфиденциальной информацией и защищаются в том числе нормами о врачебной тайне.</p>
+      <p class="privacy-note">Дата редакции: декабрь 2026 г. Политика может быть дополнена реквизитами оператора.</p>
+    </div>
+  </dialog>
+
   <dialog id="mobile-menu" aria-label="Меню">
     <button class="close" type="button" id="menu-close" aria-label="Закрыть">×</button>
     <nav>
@@ -4221,6 +4308,16 @@
       if (Math.abs(dx) > 48) showDiploma(dipIdx + (dx < 0 ? 1 : -1));
     });
     document.getElementById("dip-close")?.addEventListener("click", () => dipModal?.close());
+    const privacyModal = document.getElementById("privacy-modal");
+    document.getElementById("privacy-link")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      privacyModal?.showModal();
+    });
+    document.getElementById("privacy-close")?.addEventListener("click", () => privacyModal?.close());
+    privacyModal?.addEventListener("click", (e) => {
+      if (e.target === privacyModal) privacyModal.close();
+    });
     dipModal?.addEventListener("click", (e) => {
       if (e.target === dipModal) dipModal.close();
     });
