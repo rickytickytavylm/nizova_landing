@@ -2095,6 +2095,66 @@
       margin-right: 4px;
     }
 
+    @media (max-width: 760px) {
+      #diploma-modal {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: #0d1622;
+      }
+      #diploma-modal::backdrop {
+        background: #0d1622;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      #diploma-modal[open] {
+        gap: 0;
+      }
+      .dip-modal-top {
+        padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 10px;
+        position: relative;
+        z-index: 2;
+      }
+      .dip-modal-title {
+        color: #f5f8fc;
+        font-size: 16px;
+      }
+      .dip-modal-sub {
+        color: rgba(245, 248, 252, 0.6);
+      }
+      .dip-modal-count {
+        color: rgba(245, 248, 252, 0.7);
+      }
+      .dip-modal-btn {
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #f5f8fc;
+      }
+      .dip-modal-btn:hover {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+      .dip-modal-stage {
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 16px);
+      }
+      .dip-modal-stage img {
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+      }
+    }
+
     /* ===== SCREEN 6: BOOKING FORM (#contact, wide sheet consistent with #scope & #reviews) ===== */
     .contact-section {
       padding: clamp(24px, 3vw, 48px) var(--sheet-gutter) clamp(40px, 4.2vw, 68px);
@@ -2582,7 +2642,13 @@
       .edu-section {
         padding: 0;
       }
+      .edu-track {
+        height: auto;
+      }
       .edu-sticky {
+        position: static;
+        height: auto;
+        max-height: none;
         padding: 24px var(--axis) 24px;
         align-items: flex-start;
       }
@@ -4125,6 +4191,17 @@
 
     document.getElementById("dip-prev")?.addEventListener("click", () => showDiploma(dipIdx - 1));
     document.getElementById("dip-next")?.addEventListener("click", () => showDiploma(dipIdx + 1));
+    const dipStage = dipModal?.querySelector(".dip-modal-stage");
+    let dipTouchX = null;
+    dipStage?.addEventListener("touchstart", (e) => {
+      dipTouchX = e.touches[0].clientX;
+    }, { passive: true });
+    dipStage?.addEventListener("touchend", (e) => {
+      if (dipTouchX === null) return;
+      const dx = e.changedTouches[0].clientX - dipTouchX;
+      dipTouchX = null;
+      if (Math.abs(dx) > 48) showDiploma(dipIdx + (dx < 0 ? 1 : -1));
+    });
     document.getElementById("dip-close")?.addEventListener("click", () => dipModal?.close());
     dipModal?.addEventListener("click", (e) => {
       if (e.target === dipModal) dipModal.close();
