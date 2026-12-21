@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: mkdir -p dist && cp index.html og-cover.jpg sitemap.xml robots.txt yandex_*.html dist/
+      - run: mkdir -p dist && cp index.html og-cover.jpg sitemap.xml robots.txt yandex_*.html google*.html dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
