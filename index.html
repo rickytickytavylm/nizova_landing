@@ -2590,30 +2590,32 @@
         color: var(--muted);
       }
       .edu-nav {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         width: 100%;
         gap: 0;
       }
       .edu-nav-btn {
-        grid-area: 1 / 1;
-        padding: 2px 0;
-        font-size: clamp(27px, 7.6vw, 34px);
-        line-height: 1.15;
-        font-weight: 500;
-        font-variation-settings: "wght" 500;
-        color: var(--navy);
-        opacity: 0;
-        transform: translateY(12px);
-        pointer-events: none;
-        transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        padding: 10px 0 10px 18px;
+        font-size: 19px;
+        line-height: 1.2;
+        font-weight: 400;
+        font-variation-settings: "wght" 400;
+        color: rgba(17, 17, 17, 0.45);
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        border-bottom: 1px solid var(--line-soft);
+        transition: color 0.24s ease;
       }
-      .edu-nav-btn::before {
-        display: none;
+      .edu-nav-btn:last-child {
+        border-bottom: 0;
       }
       .edu-nav-btn.is-active {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
+        color: var(--navy);
+        font-weight: 500;
+        font-variation-settings: "wght" 500;
       }
       .edu-stage {
         gap: 20px;
@@ -3978,23 +3980,10 @@
       const docH = document.documentElement.scrollHeight;
       const winH = window.innerHeight;
       eduAutoHeightMode = winH > 2200 || docH <= winH + 40;
-      if (eduAutoHeightMode) {
+      if (eduAutoHeightMode || window.innerWidth <= 760) {
         eduTrack.style.height = "auto";
         eduSticky.style.height = "auto";
         eduSticky.style.position = "static";
-      } else if (window.innerWidth <= 760) {
-        const topOffset = 60;
-        eduSticky.style.height = "auto";
-        const naturalH = eduSticky.offsetHeight;
-        const availH = Math.max(460, winH - topOffset);
-        const stickyH = Math.min(naturalH, availH);
-        const extra = Math.max(0, availH - stickyH);
-        const stickyTop = topOffset + Math.round(extra * 0.42);
-        const mobileTravel = 1500;
-        eduSticky.style.position = "sticky";
-        eduSticky.style.top = stickyTop + "px";
-        eduSticky.style.height = stickyH + "px";
-        eduTrack.style.height = (stickyH + mobileTravel) + "px";
       } else {
         const stickyH = Math.min(winH, 740);
         eduSticky.style.position = "sticky";
@@ -4060,7 +4049,7 @@
     eduNavBtns.forEach(btn => {
       const idx = Number(btn.dataset.eduIdx || 0);
       btn.addEventListener("click", () => {
-        if (!eduTrack || !eduSticky || window.innerWidth <= 520 || eduAutoHeightMode) {
+        if (!eduTrack || !eduSticky || window.innerWidth <= 760 || eduAutoHeightMode) {
           setEduStep(idx);
           return;
         }
