@@ -2139,13 +2139,31 @@
         background: rgba(255, 255, 255, 0.22);
         color: #ffffff;
       }
+      .dip-modal-actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        justify-content: center;
+        gap: 14px;
+        padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      }
+      .dip-modal-count {
+        margin: 0 6px;
+      }
+      #dip-close {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 14px);
+        right: 14px;
+        z-index: 3;
+      }
       .dip-modal-stage {
         flex: 1;
         min-height: 0;
         border: 0;
         border-radius: 0;
         background: transparent;
-        padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 16px);
+        padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 84px);
       }
       .dip-modal-stage img {
         width: 100%;
