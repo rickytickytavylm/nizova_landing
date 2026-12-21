@@ -4340,6 +4340,20 @@
           return;
         }
         const timeVal = document.getElementById("booking-time")?.value || "в удобное время";
+        const nameVal = document.getElementById("booking-name")?.value.trim() || "";
+        fetch("https://leolead.ricksanchezlm7.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            form: "tatiana-nizova.ru · Запись на приём",
+            fields: [
+              [activeChannel === "telegram" ? "Telegram" : "Телефон", contactInput.value.trim()],
+              ["Имя", nameVal || "—"],
+              ["Удобное время", timeVal],
+            ],
+          }),
+        }).catch(() => {});
         const via = activeChannel === "telegram" ? "в Telegram" : "по телефону";
         if (bookingStatusText) {
           bookingStatusText.textContent = `Спасибо! Я свяжусь с вами ${via} (${timeVal.toLowerCase()}), чтобы обсудить формат встречи и согласовать время`;
