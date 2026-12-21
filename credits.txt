@@ -1,9 +1,0 @@
-Unsplash · https://unsplash.com/license
-study-1.webp https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8
-study-2.webp https://images.unsplash.com/photo-1455390582262-044cdead277a
-study-6.webp https://images.unsplash.com/photo-1516979187457-637abb4f9353
-study-10.webp https://images.unsplash.com/photo-1559757148-5c350d0d3c56
-study-11.webp https://images.unsplash.com/photo-1559757175-5700dde675bc
-study-13.webp https://images.unsplash.com/photo-1457369804613-52c61a468e7d
-study-15.webp https://images.unsplash.com/photo-1450101499163-c8848c66ca85
-study-16.webp https://images.unsplash.com/photo-1434030216411-0b793f4b4173

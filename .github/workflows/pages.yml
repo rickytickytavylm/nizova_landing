@@ -18,20 +18,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - id: pages
-        uses: actions/configure-pages@v5
-      - run: npm run build
-        env:
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
-          GOOGLE_TOKEN: ${{ vars.GOOGLE_TOKEN }}
-          YANDEX_TOKEN: ${{ vars.YANDEX_TOKEN }}
-          VITE_BOOKING_URL: ${{ vars.VITE_BOOKING_URL }}
-          VITE_PRIVACY_URL: ${{ vars.VITE_PRIVACY_URL }}
+      - uses: actions/configure-pages@v5
+      - run: mkdir -p dist && cp index.html dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
