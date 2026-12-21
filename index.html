@@ -4420,13 +4420,19 @@
       });
 
       contactInput.addEventListener("keydown", (e) => {
-        if (activeChannel === "phone" && e.key === "Backspace") {
-          const digits = contactInput.value.replace(/\D/g, "");
-          if (digits.length <= 1) {
-            e.preventDefault();
-            contactInput.value = "";
-            updateSubmitState();
-          }
+        if (activeChannel !== "phone" || e.key !== "Backspace") return;
+        const digits = contactInput.value.replace(/\D/g, "");
+        if (digits.length <= 1) {
+          e.preventDefault();
+          contactInput.value = "";
+          updateSubmitState();
+          return;
+        }
+        const atEnd = contactInput.selectionStart === contactInput.value.length;
+        if (atEnd && /\D$/.test(contactInput.value)) {
+          e.preventDefault();
+          contactInput.value = formatRuPhone(digits.slice(0, -1));
+          updateSubmitState();
         }
       });
 
