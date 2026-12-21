@@ -2050,6 +2050,8 @@
     }
 
     .dip-modal-btn {
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -2149,9 +2151,13 @@
 
     @media (max-width: 760px) {
       #privacy-modal {
+        position: fixed;
+        inset: 0;
         width: 100vw;
         max-width: 100vw;
+        height: 100vh;
         height: 100dvh;
+        max-height: 100vh;
         max-height: 100dvh;
         margin: 0;
         border-radius: 0;
@@ -2167,9 +2173,13 @@
 
     @media (max-width: 760px) {
       #diploma-modal {
+        position: fixed;
+        inset: 0;
         width: 100vw;
         max-width: 100vw;
+        height: 100vh;
         height: 100dvh;
+        max-height: 100vh;
         max-height: 100dvh;
         margin: 0;
         padding: 0;
@@ -2184,32 +2194,32 @@
       #diploma-modal[open] {
         gap: 0;
       }
-      .dip-modal-top {
+      #diploma-modal .dip-modal-top {
         padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 10px;
         position: relative;
         z-index: 2;
       }
-      .dip-modal-title {
+      #diploma-modal .dip-modal-title {
         color: #f5f8fc;
         font-size: 16px;
       }
-      .dip-modal-sub {
+      #diploma-modal .dip-modal-sub {
         color: rgba(245, 248, 252, 0.6);
       }
-      .dip-modal-count {
+      #diploma-modal .dip-modal-count {
         color: rgba(245, 248, 252, 0.7);
       }
-      .dip-modal-btn {
+      #diploma-modal .dip-modal-btn {
         width: 44px;
         height: 44px;
         background: rgba(255, 255, 255, 0.12);
         color: #f5f8fc;
       }
-      .dip-modal-btn:hover {
+      #diploma-modal .dip-modal-btn:hover {
         background: rgba(255, 255, 255, 0.22);
         color: #ffffff;
       }
-      .dip-modal-actions {
+      #diploma-modal .dip-modal-actions {
         position: fixed;
         left: 0;
         right: 0;
@@ -2218,16 +2228,16 @@
         gap: 14px;
         padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
       }
-      .dip-modal-count {
+      #diploma-modal .dip-modal-count {
         margin: 0 6px;
       }
-      #dip-close {
+      #diploma-modal #dip-close {
         position: fixed;
         top: calc(env(safe-area-inset-top, 0px) + 14px);
         right: 14px;
         z-index: 3;
       }
-      .dip-modal-stage {
+      #diploma-modal .dip-modal-stage {
         flex: 1;
         min-height: 0;
         border: 0;
@@ -2235,7 +2245,7 @@
         background: transparent;
         padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 84px);
       }
-      .dip-modal-stage img {
+      #diploma-modal .dip-modal-stage img {
         width: 100%;
         height: auto;
         max-height: 100%;
@@ -4291,6 +4301,7 @@
       if (dipSub) dipSub.textContent = item.sub;
       if (dipCount) dipCount.textContent = `${dipIdx + 1} / ${DIPLOMAS.length}`;
       if (!dipModal.open) dipModal.showModal();
+      lockScroll();
     }
 
     document.querySelectorAll("[data-dip-index]").forEach(el => {
@@ -4316,8 +4327,20 @@
       e.preventDefault();
       e.stopPropagation();
       privacyModal?.showModal();
+      lockScroll();
     });
     document.getElementById("privacy-close")?.addEventListener("click", () => privacyModal?.close());
+    [dipModal, privacyModal].forEach((m) => {
+      if (!m) return;
+      m.addEventListener("close", () => {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      });
+    });
+    const lockScroll = () => {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    };
     privacyModal?.addEventListener("click", (e) => {
       if (e.target === privacyModal) privacyModal.close();
     });
